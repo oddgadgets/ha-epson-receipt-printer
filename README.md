@@ -4,7 +4,7 @@
 
 Prints Home Assistant to-do lists, notes and automation messages as receipts on a network ESC/POS printer.
 
-[![Add to Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vibribbonee&repository=ha-epson-receipt-printer&category=integration)
+[![Add to Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=oddgadgets&repository=ha-epson-receipt-printer&category=integration)
 
 <img src="docs/receipt.jpg" alt="A shopping list printed from a to-do list" width="640">
 

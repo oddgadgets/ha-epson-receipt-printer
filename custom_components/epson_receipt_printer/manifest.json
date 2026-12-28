@@ -5,13 +5,13 @@
     "computers_network.printers"
   ],
   "codeowners": [
-    "@vibribbonee"
+    "@oddgadgets"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/vibribbonee/ha-epson-receipt-printer#readme",
+  "documentation": "https://github.com/oddgadgets/ha-epson-receipt-printer#readme",
   "integration_type": "device",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/vibribbonee/ha-epson-receipt-printer/issues",
+  "issue_tracker": "https://github.com/oddgadgets/ha-epson-receipt-printer/issues",
   "version": "0.2.10",
   "zeroconf": [
     {
