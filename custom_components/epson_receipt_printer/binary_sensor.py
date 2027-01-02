@@ -12,7 +12,6 @@ from homeassistant.components.binary_sensor import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import (
     CoordinatorEntity,
@@ -21,6 +20,7 @@ from homeassistant.helpers.update_coordinator import (
 
 from .config_flow import _can_connect
 from .const import DOMAIN
+from .entity import device_info
 
 # Often enough to catch a printer that was switched off, rare enough not to
 # disturb a printer that accepts one connection at a time.
@@ -56,13 +56,7 @@ class PrinterOnline(CoordinatorEntity[DataUpdateCoordinator[bool]], BinarySensor
     def __init__(self, coordinator: DataUpdateCoordinator[bool], entry: ConfigEntry) -> None:
         super().__init__(coordinator)
         self._attr_unique_id = f"{entry.entry_id}_online"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, entry.entry_id)},
-            name=entry.title,
-            manufacturer="Epson",
-            model="ESC/POS receipt printer",
-            configuration_url=f"http://{entry.data[CONF_HOST]}",
-        )
+        self._attr_device_info = device_info(entry)
 
     @property
     def available(self) -> bool:

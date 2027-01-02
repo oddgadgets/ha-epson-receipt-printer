@@ -138,5 +138,33 @@
         }
       }
     }
+  },
+  "entity": {
+    "text": {
+      "note": {
+        "name": "Note"
+      }
+    },
+    "select": {
+      "todo_list": {
+        "name": "List to print"
+      }
+    },
+    "button": {
+      "print_note": {
+        "name": "Print note"
+      },
+      "print_list": {
+        "name": "Print list"
+      }
+    }
+  },
+  "exceptions": {
+    "no_note": {
+      "message": "Type the note first."
+    },
+    "no_list": {
+      "message": "Pick a list first."
+    }
   }
 }

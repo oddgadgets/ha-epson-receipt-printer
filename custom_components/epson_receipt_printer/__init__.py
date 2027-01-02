@@ -24,10 +24,11 @@ from .const import (
     SERVICE_PRINT_SHOPPING_LIST,
     SERVICE_PRINT_TEXT,
 )
+from .entity import QuickPrint
 from .escpos import print_blocks, print_shopping_receipt, print_text
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-PLATFORMS = [Platform.BINARY_SENSOR]
+PLATFORMS = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SELECT, Platform.TEXT]
 BLOCK_SCHEMA = vol.Schema(
     {
         vol.Required("type"): vol.In(("text", "image", "spacer", "todo_list", "qr", "barcode")),
@@ -285,6 +286,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 async def async_setup_entry(hass: HomeAssistant, entry: config_entries.ConfigEntry) -> bool:
     """A config entry represents one network printer."""
     _drop_address_from_title(hass, entry)
+    entry.runtime_data = QuickPrint()
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 

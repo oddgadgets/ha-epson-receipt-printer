@@ -21,6 +21,10 @@ Prints Home Assistant to-do lists, notes and automation messages as receipts on 
 
 ## Print
 
+On the printer's device page: type a **Note** and press **Print note**, or pick a **List to print** and press **Print list**.
+
+From automations and scripts:
+
 ```yaml
 action: epson_receipt_printer.print_shopping_list
 data:
