@@ -126,11 +126,11 @@
         },
         "barcode_height": {
           "name": "Barcode height",
-          "description": "ESC/POS dot units, from 20 to 255."
+          "description": "In printer dots (8 per mm), from 20 to 255."
         },
         "qr_size": {
-          "name": "QR module size",
-          "description": "ESC/POS module units, from 1 to 16."
+          "name": "QR code size",
+          "description": "From 1 (small) to 16 (large)."
         },
         "cut_paper": {
           "name": "Cut paper",
