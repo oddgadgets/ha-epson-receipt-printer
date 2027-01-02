@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from functools import partial
+
 import asyncio
 import errno
 import re
@@ -25,7 +27,12 @@ from .const import (
     SERVICE_PRINT_TEXT,
 )
 from .entity import QuickPrint
-from .escpos import print_blocks, print_shopping_receipt, print_text
+from .escpos import build_shopping_receipt, print_blocks, print_text, send_raw
+
+# The print_shopping_list settings the receipt takes, by the same names.
+RECEIPT_OPTIONS = ("user", "paid_back", "bonus", "title_alignment", "title_size", "item_size", "item_bold",
+                   "item_prefix", "show_timestamp", "thank_you", "bonus_type", "barcode_height", "qr_size",
+                   "cut_paper")
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.BUTTON, Platform.SELECT, Platform.TEXT]
@@ -241,28 +248,11 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         try:
             items = await _async_todo_items(hass, list_entity)
             async with _get_print_lock(hass, entry.entry_id):
-                await hass.async_add_executor_job(
-                    print_shopping_receipt,
-                    entry.data[CONF_HOST],
-                    entry.data[CONF_PORT],
-                    call.data["store"],
-                    items,
-                    call.data["user"],
-                    call.data["paid_back"],
-                    call.data["bonus"],
-                    call.data["title_alignment"],
-                    call.data["title_size"],
-                    call.data["item_size"],
-                    call.data["item_bold"],
-                    call.data["item_prefix"],
-                    call.data["show_timestamp"],
-                    call.data["thank_you"],
-                    call.data["bonus_type"],
-                    call.data["barcode_height"],
-                    call.data["qr_size"],
-                    call.data["cut_paper"],
-                    dt_util.now().strftime("%d/%m/%Y %H:%M"),
-                )
+                receipt = await hass.async_add_executor_job(partial(
+                    build_shopping_receipt, call.data["store"], items,
+                    timestamp=dt_util.now().strftime("%d/%m/%Y %H:%M"),
+                    **{key: call.data[key] for key in RECEIPT_OPTIONS}))
+                await hass.async_add_executor_job(send_raw, entry.data[CONF_HOST], entry.data[CONF_PORT], receipt)
         except ServiceValidationError:
             raise
         except Exception as err:

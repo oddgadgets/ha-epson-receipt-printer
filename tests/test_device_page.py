@@ -49,6 +49,7 @@ async def test_the_list_picker_follows_the_lists_there_are(hass, entry):
     assert hass.states.get(select).attributes["options"] == ["Groceries", "Hardware"]
     await hass.services.async_call("select", "select_option", {"entity_id": select, "option": "Hardware"},
                                    blocking=True)
-    with patch(f"{BASE}._async_todo_items", return_value=["Screws"]), patch(f"{BASE}.print_shopping_receipt") as job:
+    with patch(f"{BASE}._async_todo_items", return_value=["Screws"]), \
+            patch(f"{BASE}.build_shopping_receipt", return_value=b"receipt") as job, patch(f"{BASE}.send_raw") as sent:
         await _press(hass, "print_list")
-    assert job.call_args.args[2] == "Hardware" and job.call_args.args[3] == ["Screws"]
+    assert job.call_args.args == ("Hardware", ["Screws"]) and sent.call_args.args[2] == b"receipt"

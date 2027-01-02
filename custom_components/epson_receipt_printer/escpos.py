@@ -322,52 +322,6 @@ def send_raw(host: str, port: int, data: bytes, timeout: float = 5.0) -> None:
         printer.sendall(data)
 
 
-def print_shopping_receipt(
-    host: str,
-    port: int,
-    store: str,
-    items: list[str],
-    user: str = "",
-    paid_back: str = "",
-    bonus: str = "",
-    title_alignment: str = "center",
-    title_size: str = "normal",
-    item_size: str = "normal",
-    item_bold: bool = False,
-    item_prefix: str = "checkbox",
-    show_timestamp: bool = True,
-    thank_you: str = "auto",
-    bonus_type: str = "auto",
-    barcode_height: int = 100,
-    qr_size: int = 6,
-    cut_paper: bool = True,
-    timestamp: str | None = None,
-) -> None:
-    send_raw(
-        host,
-        port,
-        build_shopping_receipt(
-            store,
-            items,
-            user,
-            paid_back,
-            bonus,
-            title_alignment,
-            title_size,
-            item_size,
-            item_bold,
-            item_prefix,
-            show_timestamp,
-            thank_you,
-            bonus_type,
-            barcode_height,
-            qr_size,
-            cut_paper,
-            timestamp,
-        ),
-    )
-
-
 def print_text(
     host: str,
     port: int,
